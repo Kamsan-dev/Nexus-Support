@@ -55,11 +55,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public boolean isValidQRCode(UUID userPublicId, String code) {
-        var user = userRepository.findByUserPublicId(userPublicId)
-                                 .orElseThrow(() -> new ApiException(String.format(
-                                         "User with public id %s does not exist",
-                                         userPublicId)));
-        return verifyQrCode(user.getQrCodeSecret(), code);
+    public boolean isValidQRCode(String qrCodeSecret, String code) {
+        return verifyQrCode(qrCodeSecret, code);
     }
 }

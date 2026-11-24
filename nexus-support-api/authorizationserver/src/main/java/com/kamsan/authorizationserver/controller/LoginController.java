@@ -60,12 +60,11 @@ public class LoginController {
 
     @PostMapping("/mfa")
     public void validateCode(@RequestParam("code") String code, HttpServletRequest request, HttpServletResponse response, @CurrentSecurityContext SecurityContext securityContext) throws ServletException, IOException {
-        var user = getUser(securityContext.getAuthentication());
-        if (userService.isValidQRCode(user.getUserPublicId(), code)) {
+        User user = ((User) ((MfaAuthentication) securityContext.getAuthentication()).getPrimaryAuthentication().getPrincipal());
+        if (userService.isValidQRCode(user.getQrCodeSecret(), code)) {
             this.authenticationSuccessHandler.onAuthenticationSuccess(request,
                     response,
                     getSavedAuthentication(request, response));
-            return;
         } else {
             this.authenticationFailureHandler.onAuthenticationFailure(request,
                     response,
@@ -100,13 +99,14 @@ public class LoginController {
     private Authentication getSavedAuthentication(HttpServletRequest request, HttpServletResponse response) {
         SecurityContext securityContext = SecurityContextHolder.getContext();
         MfaAuthentication mfaAuthentication = (MfaAuthentication) securityContext.getAuthentication();
-        securityContext.setAuthentication(mfaAuthentication);
+        securityContext.setAuthentication(mfaAuthentication.getPrimaryAuthentication());
         SecurityContextHolder.setContext(securityContext);
         securityContextRepository.saveContext(securityContext, request, response);
         return mfaAuthentication.getPrimaryAuthentication();
     }
 
     private String getAuthenticatedUserEmail(@Nullable Authentication authentication) {
-        return ((User) authentication.getPrincipal()).getEmail();
+        return ((User) ((MfaAuthentication) authentication).getPrimaryAuthentication().getPrincipal()).getEmail();
     }
 }
+

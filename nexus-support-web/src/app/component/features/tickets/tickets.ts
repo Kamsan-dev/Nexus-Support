@@ -1,8 +1,10 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
-import { debounceTime, distinct, filter, Subject } from 'rxjs';
+import { debounceTime, distinct, Subject } from 'rxjs';
+import { defaultTicketQueryFilter } from '../../../core/model/request/query-request';
 import { TicketFilters } from '../../../core/model/ticket.model';
 import { TicketPriorityLabel } from '../../../enum/ticket-priority';
 import { TicketStatusEnum, TicketStatusLabel } from '../../../enum/ticket-status';
@@ -10,9 +12,6 @@ import { TicketTypeEnum, TicketTypeLabel } from '../../../enum/ticket-type';
 import { parseEnum } from '../../../shared/utils/validation';
 import { TicketStore } from '../../../store/ticket.store';
 import { TicketCard } from './ticket-card/ticket-card';
-import { HotToastService } from '@ngxpert/hot-toast';
-import { CommonModule } from '@angular/common';
-import { defaultTicketQueryFilter } from '../../../core/model/request/query-request';
 
 @Component({
   selector: 'app-tickets',
@@ -47,11 +46,9 @@ export class Tickets {
   };
 
   filterByStatus = (filter: TicketStatusEnum) => {
-    //this.ticketStore.setCurrentPage(query.pageRequest.page);
     this.updateFilter({ status: filter }, 'status');
   };
   filterByType = (filter: TicketTypeEnum) => {
-    //this.ticketStore.setCurrentPage(query.pageRequest.page);
     this.updateFilter({ type: filter }, 'type');
   };
 

@@ -18,7 +18,6 @@ export class Logout {
   ngOnInit(): void {
     this.storage.clear();
     this.oauthStorage.clear();
-
-    void this.router.navigateByUrl('/', { replaceUrl: true });
+    this.router.navigateByUrl('/', { replaceUrl: true });
   }
 }

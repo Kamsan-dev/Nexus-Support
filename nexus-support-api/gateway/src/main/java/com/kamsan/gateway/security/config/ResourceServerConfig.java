@@ -52,7 +52,8 @@ public class ResourceServerConfig {
                             "/oauth2/**",
                             "/error/**",
                             "/login/**",
-                            "/logout/**")
+                            "/logout/**",
+                            "/mfa/**")
                     .permitAll()
                     .anyRequest()
                     .authenticated())

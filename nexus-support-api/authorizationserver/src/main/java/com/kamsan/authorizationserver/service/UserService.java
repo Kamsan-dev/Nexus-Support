@@ -18,5 +18,5 @@ public interface UserService {
 
     void addLoginDevice(Long userId, String deviceName, String client, String ipAddress);
 
-    boolean isValidQRCode(UUID userPublicId, String code);
+    boolean isValidQRCode(String qrCodeSecret, String code);
 }

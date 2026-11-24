@@ -29,10 +29,6 @@ export const tokenInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, n
   }
 };
 
-const requestWithToken = (request: HttpRequest<unknown>, accesToken: string): HttpRequest<unknown> => {
-  return request.clone({ setHeaders: { Authorization: `Bearer ${accesToken}` } });
-};
-
 function handleRefreshToken(
   req: HttpRequest<unknown>,
   next: HttpHandlerFn,
@@ -46,7 +42,7 @@ function handleRefreshToken(
       return next(requestWithToken(req, storage.get(Key.TOKEN)));
     }),
     catchError((error: HttpErrorResponse) => {
-      toastService.error('An error occured with the server. Please sign in.');
+      toastService.error('Your session has expired. Please sign in.');
       router.navigate(['/logout']);
       return throwError(() => error);
     }),
@@ -67,3 +63,7 @@ function getRefreshToken(refreshToken: string, oauthService: OAuthService): Obse
   }
   return refreshToken$;
 }
+
+const requestWithToken = (request: HttpRequest<unknown>, accesToken: string): HttpRequest<unknown> => {
+  return request.clone({ setHeaders: { Authorization: `Bearer ${accesToken}` } });
+};
