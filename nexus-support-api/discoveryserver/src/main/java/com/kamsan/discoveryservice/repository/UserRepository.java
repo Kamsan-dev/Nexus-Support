@@ -16,7 +16,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
             SELECT  c.password AS password,
                     r.name AS role,
                     r.authority AS authorities,
-                    c.updated_at + INTERVAL '90 days' < NOW() AS credentials_expired
+                    c.updated_at + INTERVAL '200 days' < NOW() AS credentials_expired
                     FROM users u
                     JOIN user_roles ur ON ur.user_id = u.user_id
                     JOIN roles r ON r.role_id = ur.role_id
